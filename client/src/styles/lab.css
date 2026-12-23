@@ -1,0 +1,577 @@
+/* ---------------------------------------------------------------------------
+   lab.css - the Security Lab (/lab).
+
+   Built from the site's own pieces (page intro, About cards, buttons, form
+   fields, practice lists). The styles below are the lab's new pieces only.
+   They use the theme's colours and type, so light and dark mode need no
+   extra rules. Results use three tones everywhere: is-good (--ok),
+   is-warn (--warn) and is-bad (--accent).
+   --------------------------------------------------------------------------- */
+
+.lab {
+  max-width: 900px;
+}
+
+/* ---- The four tests: each tab is also that test's result line ---------------- */
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.lab-tab {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lab-tab:hover {
+  border-color: var(--accent);
+}
+.lab-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.lab-tab.is-active {
+  border-color: var(--ink);
+  border-top-color: var(--accent);
+  background: var(--bg);
+}
+.lab-tab__label {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lab-tab__result {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--faint);
+}
+.lab-tab__result.is-good {
+  color: var(--ok);
+}
+.lab-tab__result.is-warn {
+  color: var(--warn);
+}
+.lab-tab__result.is-bad {
+  color: var(--accent);
+}
+.lab-tab__result.is-info {
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .lab-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Shared pieces --------------------------------------------------------------- */
+
+.lab-panel {
+  padding-top: 1.8rem;
+}
+.lab-kicker {
+  margin: 0 0 0.45rem;
+  font-family: var(--mono); /* the site's small-label font (page kickers) */
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lab-headline {
+  margin: 0 0 0.7rem;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.lab-headline b {
+  color: var(--accent);
+  font-weight: 600;
+}
+.lab-lede {
+  max-width: 68ch;
+  margin: 0 0 1.4rem;
+  color: var(--ink-soft);
+}
+.lab-note {
+  max-width: 68ch;
+  margin: 0.8rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.lab-error {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.lab-advice {
+  margin-top: 1.6rem;
+}
+.lab-privacy {
+  max-width: 72ch;
+  margin: 2.4rem 0 0;
+  padding-top: 1rem;
+  border-top: var(--hairline);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.lab-privacy b {
+  color: var(--ink);
+}
+
+/* A text field with its buttons on the same line. */
+.lab-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+.lab-entry__field {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.lab-entry__field input {
+  font-family: var(--mono) !important;
+}
+.lab-entry .btn {
+  min-height: 2.5rem;
+}
+
+/* A result: the big answer, coloured by tone down its left edge. */
+.lab-result {
+  margin-top: 1.6rem;
+  padding: 1.2rem 1.4rem 1.3rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+}
+.lab-result p {
+  max-width: 68ch;
+  color: var(--ink-soft);
+}
+.lab-result .lab-kicker {
+  color: var(--muted);
+}
+.lab-result .lab-result__big {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5.5vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.lab-result__of {
+  font-size: 0.45em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.lab-result .lab-result__label {
+  margin: 0 0 0.6rem;
+  font-weight: 650;
+}
+.lab-result.is-good {
+  border-left-color: var(--ok);
+}
+.lab-result.is-warn {
+  border-left-color: var(--warn);
+}
+.lab-result.is-bad {
+  border-left-color: var(--accent);
+}
+.lab-result.is-good .lab-result__big,
+.lab-result.is-good .lab-result__label {
+  color: var(--ok);
+}
+.lab-result.is-warn .lab-result__big,
+.lab-result.is-warn .lab-result__label {
+  color: var(--warn);
+}
+.lab-result.is-bad .lab-result__big,
+.lab-result.is-bad .lab-result__label {
+  color: var(--accent);
+}
+.lab-result .practice-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0.4rem 0 0;
+}
+
+/* ---- What websites see ------------------------------------------------------------- */
+
+.lab-scan {
+  min-height: 3.2rem;
+}
+.lab-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.lab-progress::-webkit-progress-bar {
+  background: var(--surface-2);
+}
+.lab-progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.12s linear;
+}
+.lab-progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.lab-groups {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 0.4rem;
+}
+.lab-group h3 {
+  margin: 0 0 0.3rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lab-readout {
+  margin: 0;
+}
+/* label | what was read | why it matters */
+.lab-row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.1rem 1.2rem;
+  padding: 0.7rem 0;
+  border-bottom: var(--hairline);
+  animation: lab-reveal 0.35s ease-out both;
+}
+.lab-row dt {
+  grid-row: span 2;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lab-row dd {
+  margin: 0;
+}
+.lab-row__value {
+  font: 600 0.95rem/1.45 var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.lab-row__value.is-hidden {
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--ok);
+}
+.lab-row__why {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+@keyframes lab-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 600px) {
+  .lab-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-row dt {
+    grid-row: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-row {
+    animation: none;
+  }
+}
+
+/* The fingerprint: the lab's one dark block, in both themes. */
+.lab-fingerprint {
+  margin-top: 2rem;
+  padding: 1.5rem 1.6rem 1.6rem;
+  border-radius: 4px;
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+}
+.lab-fingerprint .lab-kicker {
+  color: var(--footer-muted);
+}
+.lab-fingerprint__code {
+  margin: 0 0 0.9rem;
+  font: 600 clamp(1.7rem, 7vw, 3rem) / 1.1 var(--mono);
+  letter-spacing: 0.06em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.lab-fingerprint p {
+  max-width: 68ch;
+}
+.lab-fingerprint b {
+  color: #fff;
+}
+
+/* ---- Password X-ray ------------------------------------------------------------------ */
+
+/* Five segments; as many as the level are filled. */
+.lab-meter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 320px;
+  margin: 0.2rem 0 0.6rem;
+}
+.lab-meter span {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--surface-2);
+}
+.lab-meter.is-level-0 span:nth-child(-n + 1),
+.lab-meter.is-level-1 span:nth-child(-n + 2) {
+  background: var(--accent);
+}
+.lab-meter.is-level-2 span:nth-child(-n + 3) {
+  background: var(--warn);
+}
+.lab-meter.is-level-3 span:nth-child(-n + 4),
+.lab-meter.is-level-4 span {
+  background: var(--ok);
+}
+.lab-leak {
+  margin-top: 2rem;
+}
+.lab-leak h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+.lab-leak > p {
+  max-width: 68ch;
+  color: var(--ink-soft);
+}
+/* The proof of what was sent. */
+.lab-proof {
+  margin-top: 1rem;
+  padding: 1.1rem 1.4rem 1.2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+}
+.lab-proof dl {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.lab-proof dt {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.lab-proof dd {
+  margin: 0.15rem 0 0;
+  max-width: 68ch;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.lab-proof code {
+  font: 500 0.88rem/1.5 var(--mono);
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+.lab-proof mark {
+  padding: 0.05em 0.25em;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* ---- Email & website ------------------------------------------------------------------ */
+
+.lab-working::after {
+  content: "…";
+}
+.lab-findings {
+  display: grid;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-finding {
+  padding: 0.8rem 0;
+  border-top: var(--hairline);
+}
+.lab-finding p {
+  margin: 0;
+}
+.lab-finding__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+}
+.lab-finding__status {
+  min-width: 4.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lab-finding.is-good .lab-finding__status {
+  color: var(--ok);
+}
+.lab-finding.is-warn .lab-finding__status {
+  color: var(--warn);
+}
+.lab-finding.is-bad .lab-finding__status {
+  color: var(--accent);
+}
+.lab-finding__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lab-finding .lab-finding__summary {
+  margin-top: 0.15rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+.lab-finding details {
+  margin-top: 0.3rem;
+  font-size: 0.86rem;
+}
+.lab-finding summary {
+  width: fit-content;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.lab-finding details p {
+  margin-top: 0.45rem;
+}
+.lab-finding__evidence {
+  display: block;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 2px;
+  background: var(--surface-2);
+  font: 400 0.78rem/1.5 var(--mono);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Habits check-up ------------------------------------------------------------------ */
+
+.lab-questions {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-question {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lab-question legend {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.lab-question__number {
+  flex: none;
+  font: 600 0.8rem/1.9 var(--mono);
+  color: var(--faint);
+}
+.lab-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.lab-choice:hover {
+  border-color: var(--line-strong);
+}
+.lab-choice.is-chosen {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.lab-choice input {
+  flex: none;
+  margin: 0.3rem 0 0;
+  accent-color: var(--accent);
+}
+.lab-choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab-plan {
+  margin-top: 1.8rem;
+}
+.lab-plan h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+.lab-plan ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: plan;
+}
+.lab-plan__item {
+  position: relative;
+  padding: 1rem 0 1rem 2.4rem;
+  border-top: var(--hairline);
+  counter-increment: plan;
+}
+.lab-plan__item::before {
+  content: counter(plan);
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  font: 600 1.3rem/1.2 var(--serif);
+  color: var(--accent);
+}
+.lab-plan__risk {
+  max-width: 68ch;
+  margin: 0 0 0.3rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+.lab-plan .practice-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}

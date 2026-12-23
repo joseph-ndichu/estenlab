@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#11161c"/>
+  <g transform="translate(72 60) scale(1.2380952380952381)">
+  <rect x="2" y="2" width="38" height="38" fill="none" stroke="#e07a5f" stroke-width="3.5"/>
+  <path d="M11 14h22M11 21h22M11 29h11" fill="none" stroke="#e07a5f" stroke-width="3"/></g><text x="142" y="99" font-family="DejaVu Sans" font-weight="bold" font-size="38" fill="#eef2f7">EstenLab</text><g transform="translate(818 64) scale(1)">
+  <rect width="190" height="46" rx="23" fill="#3b2927"/><circle cx="28" cy="23" r="8" fill="#e07a5f"/>
+  <text x="48" y="31" font-family="DejaVu Sans Mono" font-weight="bold" font-size="20" letter-spacing="3" fill="#e07a5f">NOW LIVE</text></g>
+  <text x="72" y="238" font-family="DejaVu Serif" font-weight="bold" font-size="104" fill="#eef2f7">We're live.</text>
+  <text x="72" y="300" font-family="DejaVu Sans" font-size="29" fill="#c7cdd5">Cybersecurity research, news and hands-on tools for everyone.</text>
+  
+  <clipPath id="card4"><rect x="72" y="342" width="456" height="176" rx="12.88"/></clipPath>
+  <rect x="72" y="342" width="456" height="176" rx="12.88" fill="#1a212a" stroke="#343c47" stroke-width="2"/>
+  <rect x="72" y="342" width="456" height="6.44" fill="#e07a5f" clip-path="url(#card4)"/>
+  <g transform="translate(97.76 369.6) scale(1.0120000000000002)"><rect x="10" y="4" width="28" height="40" rx="2" fill="none" stroke="#e07a5f" stroke-width="3"/><path d="M16 14h16M16 21h16M16 28h10" stroke="#e07a5f" stroke-width="3"/></g>
+  <text x="97.76" y="454.24" font-family="DejaVu Serif" font-weight="bold" font-size="26.68" fill="#eef2f7">Research Library</text>
+  <text x="97.76" y="489.20000000000005" font-family="DejaVu Sans" font-size="17.94" fill="#9aa5b2">Clear, practical security reports</text>
+  <clipPath id="card5"><rect x="552" y="342" width="456" height="176" rx="12.88"/></clipPath>
+  <rect x="552" y="342" width="456" height="176" rx="12.88" fill="#1a212a" stroke="#343c47" stroke-width="2"/>
+  <rect x="552" y="342" width="456" height="6.44" fill="#e07a5f" clip-path="url(#card5)"/>
+  <g transform="translate(577.76 369.6) scale(1.0120000000000002)"><circle cx="24" cy="24" r="18" fill="none" stroke="#e07a5f" stroke-width="3"/><ellipse cx="24" cy="24" rx="8" ry="18" fill="none" stroke="#e07a5f" stroke-width="2.5"/><path d="M6 24h36M9 15h30M9 33h30" stroke="#e07a5f" stroke-width="2.5"/></g>
+  <text x="577.76" y="454.24" font-family="DejaVu Serif" font-weight="bold" font-size="26.68" fill="#eef2f7">News Engine</text>
+  <text x="577.76" y="489.20000000000005" font-family="DejaVu Sans" font-size="17.94" fill="#9aa5b2">Kenya &amp; world cyber news, live</text>
+  
+  <clipPath id="card6"><rect x="72" y="538" width="456" height="176" rx="12.88"/></clipPath>
+  <rect x="72" y="538" width="456" height="176" rx="12.88" fill="#1a212a" stroke="#343c47" stroke-width="2"/>
+  <rect x="72" y="538" width="456" height="6.44" fill="#e07a5f" clip-path="url(#card6)"/>
+  <g transform="translate(97.76 565.6) scale(1.0120000000000002)"><path d="M14 14h20c6 0 10 5 11 12l1 8c1 5-3 8-7 6l-6-5H15l-6 5c-4 2-8-1-7-6l1-8c1-7 5-12 11-12z" fill="none" stroke="#e07a5f" stroke-width="3" stroke-linejoin="round"/><path d="M15 20v10M10 25h10" stroke="#e07a5f" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="22" r="2.6" fill="#e07a5f"/><circle cx="37" cy="28" r="2.6" fill="#e07a5f"/></g>
+  <text x="97.76" y="650.24" font-family="DejaVu Serif" font-weight="bold" font-size="26.68" fill="#eef2f7">Security Games</text>
+  <text x="97.76" y="685.2" font-family="DejaVu Sans" font-size="17.94" fill="#9aa5b2">Spot scams, crack codes, level up</text>
+  <clipPath id="card7"><rect x="552" y="538" width="456" height="176" rx="12.88"/></clipPath>
+  <rect x="552" y="538" width="456" height="176" rx="12.88" fill="#1a212a" stroke="#343c47" stroke-width="2"/>
+  <rect x="552" y="538" width="456" height="6.44" fill="#e07a5f" clip-path="url(#card7)"/>
+  <g transform="translate(577.76 565.6) scale(1.0120000000000002)"><path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z" fill="none" stroke="#e07a5f" stroke-width="3" stroke-linejoin="round"/><path d="M17 24l5 5 10-11" fill="none" stroke="#e07a5f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="577.76" y="650.24" font-family="DejaVu Serif" font-weight="bold" font-size="26.68" fill="#eef2f7">Security Lab</text>
+  <text x="577.76" y="685.2" font-family="DejaVu Sans" font-size="17.94" fill="#9aa5b2">Test your own online safety</text>
+  
+  <rect x="72" y="738" width="936" height="132" rx="14" fill="#3b2927"/>
+  <g transform="translate(98 780) scale(1)"><path d="M38 18a16 16 0 1 0 2 14" fill="none" stroke="#e07a5f" stroke-width="3.5" stroke-linecap="round"/><path d="M40 6v13H27" fill="none" stroke="#e07a5f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="168" y="773.6" font-family="DejaVu Sans Mono" font-weight="bold" font-size="19.68" letter-spacing="2" fill="#e07a5f">ALWAYS EVOLVING</text>
+  <text x="168" y="806" font-family="DejaVu Sans" font-size="24" fill="#eef2f7">New games, security tools, research and deployed</text><text x="168" y="838.4000000000001" font-family="DejaVu Sans" font-size="24" fill="#eef2f7">projects added regularly. News refreshed every 20 min.</text>
+  <rect x="72" y="906" width="520" height="96" rx="48" fill="#e07a5f"/>
+  <text x="332" y="968.4" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="40" fill="#11161c">estenlab.com  →</text>
+  <text x="1008" y="946" text-anchor="end" font-family="DejaVu Sans" font-size="22" fill="#9aa5b2">Free · No account needed</text>
+  <text x="1008" y="980" text-anchor="end" font-family="DejaVu Sans" font-size="22" fill="#9aa5b2">Made in Kenya</text></svg>

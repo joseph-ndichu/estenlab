@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# deploy/tessen.service - keeps the EstenLab server running (systemd).
+# Installed as /etc/systemd/system/tessen.service by setup-server.sh.
+#
+# It runs as its own unprivileged "tessen" user, restarts if it stops, and is
+# locked down: it can read the app, write only to server/data (PDFs and news
+# pictures), and cannot gain privileges or touch the rest of the system.
+# ---------------------------------------------------------------------------
+
+[Unit]
+Description=EstenLab website and news engine
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tessen
+Group=tessen
+WorkingDirectory=/opt/tessen/server
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/server/src/index.js
+Restart=always
+RestartSec=5
+
+# ---- Lock-down ----
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ReadWritePaths=/opt/tessen/server/data
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

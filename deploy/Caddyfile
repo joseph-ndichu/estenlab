@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------
+# deploy/Caddyfile - the web front door (installed as /etc/caddy/Caddyfile).
+#
+# Caddy gets and renews the free HTTPS certificate by itself, redirects
+# http -> https and www -> the main address, and passes every request to the
+# EstenLab server, which listens on 127.0.0.1:8080 only (never the internet).
+#
+# setup-server.sh replaces example.com with your domain.
+# ---------------------------------------------------------------------------
+
+www.example.com {
+	redir https://example.com{uri} permanent
+}
+
+example.com {
+	# Compress text responses.
+	encode zstd gzip
+
+	# The largest request accepted: a report PDF upload (UPLOAD_MAX_MB is 25).
+	request_body {
+		max_size 30MB
+	}
+
+	# Browsers must use https for a year (the app sets every other security
+	# header itself). No server name in responses.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:8080
+
+	log {
+		output file /var/log/caddy/tessen.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# Other sites on this server (e.g. ucf.estenlab.com) add their own file here.
+import /etc/caddy/sites/*.caddy

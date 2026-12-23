@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <!-- Applies the saved light/dark theme before anything paints, so a
+         dark-mode visitor never sees a white flash. A file, not inline code,
+         so the Content-Security-Policy can stay strict. -->
+    <script src="/theme.js"></script>
+    <!--seo:start-->
+    <title>EstenLab | Cybersecurity News Engine</title>
+    <meta name="description" content="EstenLab provides cybersecurity research and consulting in Kenya, covering vulnerability assessment, digital forensics, network security and incident response." />
+    <!--seo:end-->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p class="wrap">Enable JavaScript to use the EstenLab research library and news engine.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

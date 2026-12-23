@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# deploy/Caddyfile.cloudflare - the front door when Cloudflare's proxy (the
+# orange cloud) sits in front. Installed by deploy/cloudflare.sh.
+#
+#   visitor --https--> Cloudflare --https (Origin Certificate)--> Caddy --> site
+#
+# * The certificate is Cloudflare's free Origin Certificate (15 years), so
+#   there is nothing to renew here; Cloudflare checks it ("Full (strict)").
+# * Cloudflare's addresses are trusted proxies, so the site sees each
+#   visitor's real address (rate limits stay per visitor). The list is kept
+#   in /etc/caddy/cloudflare-proxies, written by cloudflare.sh.
+# * Only Cloudflare can reach ports 80/443 (the firewall, cloudflare.sh).
+#
+# cloudflare.sh replaces example.com with your domain.
+# ---------------------------------------------------------------------------
+
+{
+	servers {
+		import /etc/caddy/cloudflare-proxies
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+www.example.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin-key.pem
+	redir https://example.com{uri} permanent
+}
+
+example.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin-key.pem
+
+	encode zstd gzip
+
+	request_body {
+		max_size 30MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:8080
+
+	log {
+		output file /var/log/caddy/tessen.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# Other sites on this server (e.g. ucf.estenlab.com) add their own file here.
+import /etc/caddy/sites/*.caddy

@@ -1,0 +1,24 @@
+{
+  "name": "estenlab-worker",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply estenlab --local",
+    "db:migrate": "wrangler d1 migrations apply estenlab --remote",
+    "content:sql": "tsx scripts/seed.ts",
+    "content:load": "tsx scripts/seed.ts && wrangler d1 execute estenlab --remote --file seed.sql",
+    "content:load:local": "tsx scripts/seed.ts && wrangler d1 execute estenlab --local --file seed.sql",
+    "news:refresh": "tsx scripts/news-refresh.ts",
+    "admin:create": "node scripts/admin-create.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261211.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "wrangler": "4.173.1"
+  }
+}

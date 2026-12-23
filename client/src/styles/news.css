@@ -1,0 +1,171 @@
+/* News desks and the headline cards (Home and the News page). */
+
+.news-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.news-tab {
+  appearance: none;
+  background: transparent;
+  border: var(--rule);
+  color: var(--muted);
+  cursor: pointer;
+  font: 600 0.82rem var(--sans);
+  padding: 0.5rem 0.7rem;
+}
+.news-tab.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.news-tab:hover {
+  border-color: var(--accent);
+}
+.news-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.home-news-card__media {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--hairline);
+  text-decoration: none;
+}
+.home-news-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.home-news-card__media[data-image-state="ready"] img {
+  opacity: 1;
+}
+.kenya-label {
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.home-news-card__media[hidden] {
+  display: none;
+}
+
+/* Home uses six real stories per section, laid out as 3 / 2 / 1 columns. */
+.home-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.home-news-card {
+  display: flex;
+  min-width: 0;
+  break-inside: avoid;
+}
+.home-news-card__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 2px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+/* The whole card is the link; the title is never underlined. */
+.home-news-card__link:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  transform: translateY(-2px);
+}
+.home-news-card__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-news-card__link:hover {
+    transform: none;
+  }
+}
+.home-news-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-bottom: var(--hairline);
+}
+.home-news-card__body {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+.home-news-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.home-news-card__source {
+  color: var(--accent-ink);
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.home-news-card__time {
+  white-space: nowrap;
+}
+.home-news-card__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.home-news-grid__message {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border: var(--rule);
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+.home-news-grid__message p {
+  margin: 0;
+}
+.kenya-news {
+  margin-top: 0;
+}
+
+@media (max-width: 999px) {
+  .home-news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .home-news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Native lazy loading always has explicit dimensions and a reserved ratio. */
+.home-news-card__media img {
+  aspect-ratio: 16 / 9;
+}

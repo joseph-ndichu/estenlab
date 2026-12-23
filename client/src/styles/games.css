@@ -1,0 +1,980 @@
+/* ---------------------------------------------------------------------------
+   games.css - the Games section (/games): a small blocky game world.
+
+   Original pixel style: square corners, chunky 3D "block" buttons that press
+   down, a sky with drifting pixel clouds, a grass-and-dirt ground, a
+   segmented XP bar, stars, a "+10 XP" pop on a right answer and a
+   "Level complete" banner with falling blocks. Everything is CSS (no image
+   files); motion stops for visitors who ask for reduced motion.
+   --------------------------------------------------------------------------- */
+
+.games {
+  --g-ink: #1d2330;
+  --g-sky-top: #69b7ff;
+  --g-sky-bottom: #bfe3ff;
+  --g-grass: #4caf3e;
+  --g-grass-light: #6fd25c;
+  --g-dirt: #8a5a2e;
+  --g-dirt-dark: #6e4521;
+  --g-stone: #e9ecf1;
+  --g-stone-edge: #b9c0cc;
+  --g-panel: #ffffff;
+  --g-gold: #ffd23f;
+  --g-green: #3fbf5f;
+  --g-red: #e0483d;
+  --g-text: #1d2330;
+  --g-muted: #4b5566;
+  --g-font: var(--mono); /* the site's monospace font, used boldly here */
+}
+:root[data-theme="dark"] .games {
+  --g-sky-top: #0f1a3a;
+  --g-sky-bottom: #24376b;
+  --g-grass: #2f8a2a;
+  --g-grass-light: #45a83b;
+  --g-dirt: #5e3c1e;
+  --g-dirt-dark: #462c15;
+  --g-stone: #222a36;
+  --g-stone-edge: #10151d;
+  --g-panel: #1a212a;
+  --g-text: #eef2f7;
+  --g-muted: #a9b4c2;
+}
+
+/* ---- Shared game type --------------------------------------------------------- */
+
+.games-kicker {
+  margin: 0 0 0.35rem;
+  font: 800 0.72rem var(--g-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-ink);
+  opacity: 0.75;
+}
+.games-heading {
+  margin: 0 0 1.1rem;
+  font: 800 clamp(1.15rem, 1.4vw + 0.8rem, 1.5rem) var(--g-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--g-text);
+  text-shadow: 3px 3px 0 var(--g-stone-edge);
+}
+
+/* ---- Block buttons: chunky, 3D, they press down -------------------------------- */
+
+.block-btn,
+.games .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0.65rem 1.15rem;
+  border: 3px solid var(--g-ink);
+  border-radius: 0;
+  background: var(--g-stone);
+  color: var(--g-text);
+  font: 800 0.86rem var(--g-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.22),
+    inset 4px 4px 0 rgb(255 255 255 / 0.35),
+    0 4px 0 var(--g-ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+}
+.block-btn:hover,
+.games .btn:hover {
+  filter: brightness(1.08);
+  background: var(--g-stone);
+  color: var(--g-text);
+  border-color: var(--g-ink);
+}
+.block-btn:active,
+.games .btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.22),
+    inset 4px 4px 0 rgb(255 255 255 / 0.35),
+    0 0 0 var(--g-ink);
+}
+.block-btn:focus-visible,
+.games .btn:focus-visible {
+  outline: 3px solid var(--g-gold);
+  outline-offset: 3px;
+}
+.block-btn--go,
+.games .btn--solid {
+  background: var(--g-green);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 0.35);
+}
+.block-btn--go:hover,
+.games .btn--solid:hover {
+  background: var(--g-green);
+  color: #fff;
+}
+.games .btn--danger {
+  background: var(--g-red);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 0.35);
+}
+.games .btn--danger:hover {
+  background: var(--g-red);
+  color: #fff;
+}
+.games .btn--safe {
+  background: var(--g-green);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 0.35);
+}
+.games .btn--safe:hover {
+  background: var(--g-green);
+  color: #fff;
+}
+
+/* ---- 1. The hero: sky, clouds, mascot, ground ---------------------------------- */
+
+.games-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: -0.5rem;
+  background: linear-gradient(var(--g-sky-top), var(--g-sky-bottom));
+}
+.games-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+}
+.games-hero h1 {
+  margin: 0 0 0.75rem;
+  font: 900 clamp(2rem, 3.6vw + 1rem, 3.3rem) / 1.05 var(--g-font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    3px 3px 0 var(--g-ink),
+    6px 6px 0 rgb(0 0 0 / 0.25);
+}
+.games-hero__lede {
+  max-width: 46ch;
+  margin: 0 0 1.4rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--g-ink);
+}
+:root[data-theme="dark"] .games-hero__lede,
+:root[data-theme="dark"] .games-kicker {
+  color: #e6ecf5;
+}
+.games-hero__mascot {
+  display: grid;
+  place-items: center;
+}
+.mascot {
+  filter: drop-shadow(6px 8px 0 rgb(0 0 0 / 0.25));
+  animation: mascot-bob 2.4s steps(4) infinite;
+}
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Pixel clouds: blocky shapes drawn with box-shadow squares. */
+.games-hero__clouds span {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  opacity: 0.85;
+  box-shadow:
+    16px 0 #fff, 32px 0 #fff, 48px 0 #fff,
+    -16px 16px #fff, 0 16px #fff, 16px 16px #fff, 32px 16px #fff, 48px 16px #fff, 64px 16px #fff;
+  animation: cloud-drift 60s linear infinite;
+}
+:root[data-theme="dark"] .games-hero__clouds span {
+  opacity: 0.18;
+}
+.games-hero__clouds span:nth-child(1) {
+  top: 24px;
+  left: -10%;
+}
+.games-hero__clouds span:nth-child(2) {
+  top: 70px;
+  left: 30%;
+  transform: scale(0.75);
+  animation-duration: 80s;
+  animation-delay: -30s;
+}
+.games-hero__clouds span:nth-child(3) {
+  top: 36px;
+  left: 70%;
+  animation-duration: 70s;
+  animation-delay: -50s;
+}
+@keyframes cloud-drift {
+  from {
+    translate: -20vw 0;
+  }
+  to {
+    translate: 120vw 0;
+  }
+}
+
+/* The ground: a strip of grass blocks on dirt blocks. */
+.games-ground {
+  height: 44px;
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.12) 0 2px, transparent 2px 32px) 0 0 / 100% 14px no-repeat,
+    linear-gradient(var(--g-grass-light) 0 6px, var(--g-grass) 6px 14px, transparent 14px),
+    repeating-linear-gradient(90deg, var(--g-dirt) 0 30px, var(--g-dirt-dark) 30px 32px),
+    var(--g-dirt);
+  border-top: 3px solid var(--g-ink);
+}
+
+/* ---- The HUD: level, XP, streak --------------------------------------------- */
+
+.hud {
+  align-self: end;
+  padding: 1rem 1.1rem 0.9rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-panel);
+  color: var(--g-text);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.12),
+    6px 6px 0 rgb(0 0 0 / 0.25);
+  font-family: var(--g-font);
+}
+.hud p {
+  margin: 0;
+}
+.hud__level {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem !important;
+}
+.hud__badge {
+  padding: 0.25rem 0.5rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-gold);
+  color: var(--g-ink);
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+.hud__rank {
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hud__xp-label,
+.hud__stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--g-muted);
+}
+.xp-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin: 0.35rem 0 0.75rem;
+  padding: 3px;
+  border: 3px solid var(--g-ink);
+  background: var(--g-ink);
+}
+.xp-bar__cell {
+  height: 12px;
+  background: #3a4252;
+}
+.xp-bar__cell.is-full {
+  background: var(--g-green);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35);
+}
+.hud__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+/* ---- 2. Level tiles ------------------------------------------------------------ */
+
+.levels {
+  padding: 2.25rem 0 0.5rem;
+}
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.level-grid > li {
+  display: flex;
+}
+.level-tile {
+  appearance: none;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0 1rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-panel);
+  color: var(--g-text);
+  font-family: var(--g-font);
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.1),
+    0 6px 0 var(--g-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.level-tile:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.1),
+    0 10px 0 var(--g-ink);
+}
+.level-tile:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.1),
+    0 2px 0 var(--g-ink);
+}
+.level-tile:focus-visible {
+  outline: 3px solid var(--g-gold);
+  outline-offset: 4px;
+}
+.level-tile.is-current {
+  outline: 4px solid var(--g-gold);
+  outline-offset: 0;
+}
+/* The picture sits on a block of grass, like a world tile. */
+.level-tile__art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 112px;
+  margin-bottom: 0.5rem;
+  border-bottom: 3px solid var(--g-ink);
+  background:
+    linear-gradient(transparent 76%, var(--g-grass) 76% 86%, var(--g-dirt) 86%),
+    linear-gradient(var(--g-sky-top), var(--g-sky-bottom));
+}
+.level-tile__art .pixel {
+  margin-bottom: 18px;
+  filter: drop-shadow(4px 4px 0 rgb(0 0 0 / 0.25));
+  transition: transform 0.15s steps(2);
+}
+.level-tile:hover .level-tile__art .pixel {
+  transform: translateY(-6px) rotate(-4deg);
+}
+.level-tile__name {
+  padding-inline: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.level-tile__tag,
+.level-tile__best {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--g-muted);
+}
+.level-tile__stars {
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+  color: #c3c8d1;
+  -webkit-text-stroke: 1px var(--g-ink);
+}
+.level-tile__stars .is-lit {
+  color: var(--g-gold);
+}
+.level-tile__go {
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-green);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 0.3);
+}
+.level-tile.is-current .level-tile__go {
+  background: var(--g-gold);
+  color: var(--g-ink);
+  text-shadow: none;
+}
+/* Coming soon: greyed out and not clickable. */
+.level-tile.is-locked {
+  cursor: default;
+  opacity: 0.7;
+  box-shadow: inset -4px -4px 0 rgb(0 0 0 / 0.1);
+}
+.level-tile.is-locked:hover {
+  transform: none;
+}
+.level-tile.is-locked .level-tile__art {
+  background:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.06) 0 8px, transparent 8px 16px),
+    linear-gradient(var(--g-stone), var(--g-stone));
+}
+
+/* ---- 3. The arena -------------------------------------------------------------- */
+
+.arena {
+  margin: 2.25rem 0 0.5rem;
+  padding: 1.4rem clamp(1rem, 3vw, 1.75rem) 1.5rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-stone);
+  color: var(--g-text);
+  scroll-margin-top: 5rem;
+  box-shadow:
+    inset -6px -6px 0 rgb(0 0 0 / 0.08),
+    inset 6px 6px 0 rgb(255 255 255 / 0.4),
+    8px 8px 0 rgb(0 0 0 / 0.18);
+}
+:root[data-theme="dark"] .arena {
+  box-shadow:
+    inset -6px -6px 0 rgb(0 0 0 / 0.25),
+    inset 6px 6px 0 rgb(255 255 255 / 0.04),
+    8px 8px 0 rgb(0 0 0 / 0.35);
+}
+.arena__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+.arena__head h2 {
+  margin: 0;
+  font: 900 clamp(1.2rem, 1.2vw + 0.9rem, 1.55rem) var(--g-font);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.arena .games-kicker {
+  color: var(--g-muted);
+  opacity: 1;
+}
+.game-about {
+  max-width: 70ch;
+  margin: 0 0 1.1rem;
+  color: var(--g-muted);
+}
+.game {
+  max-width: 780px;
+}
+.game-card {
+  padding: 1.1rem clamp(0.9rem, 2.5vw, 1.4rem) 1.25rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-panel);
+  box-shadow: 5px 5px 0 rgb(0 0 0 / 0.18);
+}
+
+/* Progress: "Message 3 of 6", a row of blocks, the score. */
+.game-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0 0 1rem;
+  font: 800 0.76rem var(--g-font);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--g-muted);
+}
+.game-progress__score {
+  margin-left: auto;
+  padding: 0.2rem 0.5rem;
+  border: 2px solid var(--g-ink);
+  background: var(--g-gold);
+  color: var(--g-ink);
+}
+.block-bar {
+  display: inline-flex;
+  gap: 3px;
+}
+.block-bar__cell {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--g-ink);
+  background: var(--g-stone-edge);
+}
+.block-bar__cell.is-done {
+  background: var(--g-green);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35);
+}
+.block-bar__cell.is-now {
+  background: var(--g-gold);
+  animation: block-blink 1s steps(2) infinite;
+}
+@keyframes block-blink {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+/* Cipher Wheel: 26 ticks, the current one lit. */
+.dial {
+  display: inline-flex;
+  gap: 2px;
+}
+.dial__tick {
+  width: 6px;
+  height: 16px;
+  background: var(--g-stone-edge);
+}
+.dial__tick.is-now {
+  background: var(--g-gold);
+  outline: 2px solid var(--g-ink);
+}
+
+.game-question {
+  margin: 0 0 0.9rem;
+  font: 800 1.1rem var(--g-font);
+  color: var(--g-text);
+}
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.2rem 0 0;
+}
+
+/* Spot the Scam: the message, like a phone notification. */
+.msg {
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-stone);
+}
+.msg__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 0.6rem;
+}
+.msg .chip {
+  border: 2px solid var(--g-ink);
+  border-radius: 0;
+  background: var(--g-gold);
+  color: var(--g-ink);
+  font: 800 0.7rem var(--g-font);
+  text-transform: uppercase;
+}
+.msg__from {
+  font: 700 0.8rem var(--g-font);
+  color: var(--g-muted);
+}
+.msg__text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--g-text);
+  overflow-wrap: anywhere;
+}
+
+/* Stronger Password: two choices as blocks. */
+.duel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 0.9rem;
+}
+.duel__option {
+  appearance: none;
+  padding: 1.1rem 1.1rem;
+  border: 3px solid var(--g-ink);
+  border-radius: 0;
+  background: var(--g-stone);
+  color: var(--g-text);
+  font: 700 1rem/1.4 var(--g-font);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.15),
+    0 5px 0 var(--g-ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.duel__option:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow:
+    inset -4px -4px 0 rgb(0 0 0 / 0.15),
+    0 8px 0 var(--g-ink);
+}
+.duel__option:focus-visible {
+  outline: 3px solid var(--g-gold);
+  outline-offset: 3px;
+}
+.duel__option:disabled {
+  cursor: default;
+}
+.duel__option.is-right {
+  background: var(--g-green);
+  color: #fff;
+}
+.duel__option.is-wrong {
+  background: var(--g-red);
+  color: #fff;
+}
+
+/* Cipher Wheel: the coded message on a dark terminal block. */
+.cipher {
+  margin: 0;
+  padding: 1.1rem 1.15rem;
+  border: 3px solid var(--g-ink);
+  background: #0e1420;
+  color: #7dff9b;
+  font: 800 clamp(1rem, 1.5vw + 0.7rem, 1.35rem) / 1.5 var(--g-font);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 6px rgb(125 255 155 / 0.45);
+}
+.cipher.is-solved {
+  color: var(--g-gold);
+  text-shadow: 0 0 8px rgb(255 210 63 / 0.55);
+}
+
+/* The answer: right or wrong, then the clues. */
+.game-result {
+  margin-top: 1.1rem;
+}
+.game-result p {
+  margin: 0 0 0.6rem;
+  color: var(--g-text);
+}
+.game-result .practice-list {
+  margin: 0;
+}
+.game-result .practice-list li {
+  border-bottom: 0;
+  color: var(--g-text);
+}
+.game-verdict {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border: 3px solid var(--g-ink);
+  font: 900 0.9rem var(--g-font);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.game-result .game-verdict.is-right {
+  background: var(--g-green);
+  color: #fff;
+}
+.game-result .game-verdict.is-wrong {
+  background: var(--g-red);
+  color: #fff;
+}
+/* "+10 XP" floats up from a right answer. */
+.game-verdict.is-right::after {
+  content: "+10 XP";
+  position: absolute;
+  top: -0.2rem;
+  left: calc(100% + 0.6rem);
+  padding: 0.15rem 0.4rem;
+  border: 2px solid var(--g-ink);
+  background: var(--g-gold);
+  color: var(--g-ink);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  animation: xp-pop 1.2s ease-out both;
+}
+@keyframes xp-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* A finished round: "Level complete!" with falling blocks. */
+.game-complete {
+  position: relative;
+  overflow: hidden;
+}
+.game-complete::before {
+  content: "Level complete!";
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-gold);
+  color: var(--g-ink);
+  font: 900 0.85rem var(--g-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: xp-pop 0.8s ease-out both;
+}
+/* The pixel burst when a round ends (made by motion.ts with Anime.js). */
+.pixel-burst {
+  position: absolute;
+  top: 2.2rem;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pixel-burst span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--g-ink);
+}
+.game-complete h3 {
+  margin: 0 0 0.5rem;
+  font: 900 clamp(1.2rem, 1.2vw + 0.9rem, 1.6rem) var(--g-font);
+  text-transform: uppercase;
+  color: var(--g-text);
+}
+.game-complete p {
+  color: var(--g-text);
+}
+.game-note {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--g-muted);
+}
+.game-stats {
+  margin: 1.25rem 0 0;
+  font: 700 0.8rem var(--g-font);
+  color: var(--g-muted);
+}
+.game-stats b {
+  color: var(--g-text);
+}
+
+/* ---- The scam-message card (ScamDrop.tsx): floats at the top -------------------
+   Fixed just under the site header, top-left, above everything else on the
+   page (the Christmas greeting too), so it never pushes the page down.
+   Closed only by its X. Hidden while the phone menu is open. */
+
+.scam-drop {
+  position: fixed;
+  top: 4.9rem;
+  left: 1.25rem;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.9rem;
+  width: min(25rem, calc(100vw - 2.5rem));
+  max-height: calc(100vh - 6.5rem);
+  overflow: auto;
+  padding: 1rem 1rem 1rem;
+  border: 3px solid var(--g-ink);
+  background: var(--g-gold);
+  color: var(--g-ink);
+  font-family: var(--g-font);
+  box-shadow:
+    inset -5px -5px 0 rgb(0 0 0 / 0.14),
+    inset 5px 5px 0 rgb(255 255 255 / 0.45),
+    6px 6px 0 rgb(0 0 0 / 0.35);
+}
+.scam-drop__art {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 58px;
+  height: 58px;
+  border: 3px solid var(--g-ink);
+  background: #fff;
+  box-shadow: inset -4px -4px 0 rgb(0 0 0 / 0.12);
+}
+.scam-drop__art .pixel {
+  width: 38px;
+  height: auto;
+  animation: scam-drop-wiggle 1.6s steps(2) infinite;
+}
+.scam-drop__tag {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border: 2px solid var(--g-ink);
+  background: var(--g-red);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.scam-drop__title {
+  margin: 0 2rem 0.35rem 0;
+  font: 900 1.02rem / 1.25 var(--g-font);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.scam-drop__text {
+  margin: 0 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.scam-drop__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.6rem;
+}
+.scam-drop .block-btn {
+  min-height: 2.4rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.74rem;
+  text-decoration: none;
+}
+.scam-drop .block-btn:not(.block-btn--go) {
+  background: #fff;
+  color: var(--g-ink);
+}
+.scam-drop .block-btn:focus-visible,
+.scam-drop__close:focus-visible {
+  outline: 3px solid var(--g-ink);
+  outline-offset: 3px;
+}
+.scam-drop__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 3px solid var(--g-ink);
+  background: #fff;
+  color: var(--g-ink);
+  font: 900 1.2rem/1 var(--g-font);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--g-ink);
+}
+.scam-drop__close:hover {
+  background: var(--g-red);
+  color: #fff;
+}
+.scam-drop__close:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .scam-drop {
+  box-shadow:
+    inset -5px -5px 0 rgb(0 0 0 / 0.18),
+    inset 5px 5px 0 rgb(255 255 255 / 0.35),
+    6px 6px 0 rgb(0 0 0 / 0.55);
+}
+@keyframes scam-drop-wiggle {
+  50% {
+    transform: rotate(-8deg) translateY(-2px);
+  }
+}
+body:has(.site-nav.is-open) .scam-drop {
+  display: none;
+}
+/* Phones: a compact strip across the top, under the header. */
+@media (max-width: 520px) {
+  .scam-drop {
+    top: 4.6rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.8rem 0.85rem;
+  }
+  .scam-drop__art {
+    display: none;
+  }
+  .scam-drop__title {
+    font-size: 0.92rem;
+  }
+  .scam-drop__text {
+    font-size: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .scam-drop__actions {
+    flex-wrap: nowrap;
+  }
+  .scam-drop .block-btn {
+    flex: 1 1 0;
+    min-height: 2.3rem;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.66rem;
+  }
+}
+@media print {
+  .scam-drop {
+    display: none;
+  }
+}
+
+/* ---- Phones -------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .games-hero__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hud {
+    grid-column: 1 / -1;
+    align-self: auto;
+  }
+}
+@media (max-width: 520px) {
+  .games-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 1.75rem;
+  }
+  .games-hero__mascot {
+    display: none;
+  }
+  .game-progress__score {
+    margin-left: 0;
+  }
+  .block-bar__cell {
+    width: 14px;
+    height: 14px;
+  }
+  .dial__tick {
+    width: 4px;
+  }
+  .level-grid {
+    gap: 0.75rem;
+  }
+  .level-tile__art {
+    height: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .games-hero__clouds span,
+  .block-bar__cell.is-now,
+  .game-verdict.is-right::after,
+  .game-complete::before {
+    animation: none !important;
+  }
+  .pixel-burst {
+    display: none;
+  }
+}

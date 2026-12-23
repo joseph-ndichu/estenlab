@@ -1,0 +1,7 @@
+# Store text files with Unix line endings in git, whatever the computer.
+* text=auto eol=lf
+# Binary files: never touch them.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary

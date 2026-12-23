@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "cybersecurity-analysis",
+    "name": "Cybersecurity Analysis",
+    "description": "End-to-end examinations of systems, processes and controls, and the risks that emerge from them.",
+    "photo": {
+      "jpg": "assets/practice/cybersecurity-analysis.jpg",
+      "webp": "assets/practice/cybersecurity-analysis.webp",
+      "small": "assets/practice/cybersecurity-analysis-small.webp",
+      "width": 419,
+      "height": 280,
+      "smallWidth": 320,
+      "alt": "A programmer reviewing code on two monitors."
+    }
+  },
+  {
+    "slug": "vulnerability-assessment",
+    "name": "Vulnerability Assessment",
+    "description": "Identification and prioritisation of weaknesses in hosts, services and applications.",
+    "photo": {
+      "jpg": "assets/practice/vulnerability-assessment.jpg",
+      "webp": "assets/practice/vulnerability-assessment.webp",
+      "small": "assets/practice/vulnerability-assessment-small.webp",
+      "width": 419,
+      "height": 280,
+      "smallWidth": 320,
+      "alt": "Hands at a laptop displaying source code."
+    }
+  },
+  {
+    "slug": "network-security",
+    "name": "Network Security",
+    "description": "Segmentation, perimeter and traffic-level controls: architecture reviews, assessments and policy analysis.",
+    "photo": {
+      "jpg": "assets/practice/network-security.jpg",
+      "webp": "assets/practice/network-security.webp",
+      "small": "assets/practice/network-security-small.webp",
+      "width": 419,
+      "height": 280,
+      "smallWidth": 320,
+      "alt": "Close-up of yellow Ethernet cables and their connectors."
+    }
+  },
+  {
+    "slug": "threat-analysis",
+    "name": "Threat Analysis",
+    "description": "Examination of adversaries, campaigns and attack patterns, grounded in reported intrusions.",
+    "photo": {
+      "jpg": "assets/practice/threat-analysis.jpg",
+      "webp": "assets/practice/threat-analysis.webp",
+      "small": "assets/practice/threat-analysis-small.webp",
+      "width": 419,
+      "height": 280,
+      "smallWidth": 320,
+      "alt": "Two colleagues examining code on a laptop."
+    }
+  },
+  {
+    "slug": "digital-forensics",
+    "name": "Digital Forensics",
+    "description": "Acquisition, preservation and analysis of digital evidence, with documented method and chain of custody.",
+    "photo": {
+      "jpg": "assets/practice/digital-forensics.jpg",
+      "webp": "assets/practice/digital-forensics.webp",
+      "small": "assets/practice/digital-forensics-small.webp",
+      "width": 960,
+      "height": 641,
+      "smallWidth": 320,
+      "alt": "Close-up of computer circuitry and electronic components."
+    }
+  },
+  {
+    "slug": "security-auditing",
+    "name": "Security Auditing",
+    "description": "Systematic reviews of configurations and controls against standards and their intended state.",
+    "photo": {
+      "jpg": "assets/practice/security-auditing.jpg",
+      "webp": "assets/practice/security-auditing.webp",
+      "small": "assets/practice/security-auditing-small.webp",
+      "width": 420,
+      "height": 280,
+      "smallWidth": 320,
+      "alt": "Colleagues reviewing written notes beside open laptops."
+    }
+  },
+  {
+    "slug": "incident-response",
+    "name": "Incident Response",
+    "description": "Plans, playbooks and post-incident analysis for detection, containment and recovery.",
+    "photo": {
+      "jpg": "assets/practice/incident-response.jpg",
+      "webp": "assets/practice/incident-response.webp",
+      "small": "assets/practice/incident-response-small.webp",
+      "width": 960,
+      "height": 640,
+      "smallWidth": 320,
+      "alt": "A working meeting with laptops, notebooks and shared documents."
+    }
+  },
+  {
+    "slug": "risk-assessment",
+    "name": "Risk Assessment",
+    "description": "Structured evaluation of likelihood and impact, and the treatment decisions that follow.",
+    "photo": {
+      "jpg": "assets/practice/risk-assessment.jpg",
+      "webp": "assets/practice/risk-assessment.webp",
+      "small": "assets/practice/risk-assessment-small.webp",
+      "width": 960,
+      "height": 640,
+      "smallWidth": 320,
+      "alt": "A laptop displaying charts beside a notebook and pen."
+    }
+  },
+  {
+    "slug": "security-architecture",
+    "name": "Security Architecture",
+    "description": "Design documentation for security controls, trust models and their operational integration.",
+    "photo": {
+      "jpg": "assets/practice/security-architecture.jpg",
+      "webp": "assets/practice/security-architecture.webp",
+      "small": "assets/practice/security-architecture-small.webp",
+      "width": 960,
+      "height": 641,
+      "smallWidth": 320,
+      "alt": "An engineer using a laptop beside server racks."
+    }
+  },
+  {
+    "slug": "security-research",
+    "name": "Security Research",
+    "description": "Original working papers, literature reviews and investigative notes.",
+    "photo": {
+      "jpg": "assets/practice/security-research.jpg",
+      "webp": "assets/practice/security-research.webp",
+      "small": "assets/practice/security-research-small.webp",
+      "width": 960,
+      "height": 641,
+      "smallWidth": 320,
+      "alt": "A laptop and field-notes notebook on a work surface."
+    }
+  }
+]

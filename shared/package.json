@@ -1,0 +1,6 @@
+{
+  "name": "tessen-shared",
+  "private": true,
+  "description": "Site wording and SEO rules shared by the client and the server. No dependencies.",
+  "type": "module"
+}

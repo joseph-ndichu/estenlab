@@ -1,0 +1,81 @@
+{
+	"name": "estenlab",
+	"pages_build_output_dir": "./client/dist",
+	"compatibility_date": "2026-12-01",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "estenlab",
+			"database_id": "fc25ce8f-17fe-45cb-ad21-b59ed3b418cf",
+			"migrations_dir": "worker/migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "estenlab-media"
+		},
+		{
+			"bucket_name": "estenlab-media",
+			"binding": "estenlab_media"
+		}
+	],
+	"vars": {
+		"SITE_URL": "",
+		"CONTACT_EMAIL": "tesswambui00@gmail.com",
+		"CONTACT_WHATSAPP": "254712757219",
+		"CONTACT_GITHUB": "https://github.com/joseph-ndichu",
+		"CONTACT_FIVERR": "https://www.fiverr.com/tess0001",
+		"PUBLIC_INDEXING": "off"
+	},
+	"env": {
+		"preview": {
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "estenlab",
+					"database_id": "fc25ce8f-17fe-45cb-ad21-b59ed3b418cf",
+					"migrations_dir": "worker/migrations"
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "estenlab-media"
+				}
+			],
+			"vars": {
+				"SITE_URL": "",
+				"CONTACT_EMAIL": "tesswambui00@gmail.com",
+				"CONTACT_WHATSAPP": "254712757219",
+				"CONTACT_GITHUB": "https://github.com/joseph-ndichu",
+				"CONTACT_FIVERR": "https://www.fiverr.com/tess0001",
+				"PUBLIC_INDEXING": "off"
+			}
+		},
+		"production": {
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "estenlab",
+					"database_id": "fc25ce8f-17fe-45cb-ad21-b59ed3b418cf",
+					"migrations_dir": "worker/migrations"
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "MEDIA",
+					"bucket_name": "estenlab-media"
+				}
+			],
+			"vars": {
+				"SITE_URL": "https://estenlab.pages.dev",
+				"CONTACT_EMAIL": "tesswambui00@gmail.com",
+				"CONTACT_WHATSAPP": "254712757219",
+				"CONTACT_GITHUB": "https://github.com/joseph-ndichu",
+				"CONTACT_FIVERR": "https://www.fiverr.com/tess0001",
+				"PUBLIC_INDEXING": "off"
+			}
+		}
+	}
+}

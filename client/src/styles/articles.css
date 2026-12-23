@@ -1,0 +1,301 @@
+/* ---------------------------------------------------------------------------
+   articles.css - the Articles list (/articles) and one article (/articles/x).
+   Uses the theme's own colours, so light and dark mode need no extra rules.
+   --------------------------------------------------------------------------- */
+
+/* ---- The list: filter tabs, then small cards ---------------------------- */
+
+.article-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem;
+}
+.article-tab {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 500 0.86rem var(--sans);
+  cursor: pointer;
+}
+.article-tab:hover {
+  color: var(--ink);
+}
+.article-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.article-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+/* The whole card is the link; the title is plain text. */
+.article-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.15rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.article-card:hover {
+  border-color: var(--line-strong);
+  border-top-color: var(--accent);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+  transform: translateY(-2px);
+}
+.article-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.article-card__meta,
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.article-card__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.article-card__summary {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.article-card__go {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--accent-ink);
+}
+
+/* "Quick tip" in green, "Long read" in the accent colour. */
+.article-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.article-badge.is-tip {
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  color: var(--ok);
+}
+.article-badge.is-long {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---- One article: a comfortable reading column -------------------------- */
+
+.article {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+.article__kicker {
+  margin: 0 0 0.6rem;
+  font: 650 0.74rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.article__kicker a {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.article__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.article__summary {
+  margin: 0.4rem 0 0;
+  padding-bottom: 1.4rem;
+  border-bottom: var(--hairline);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.article__body {
+  padding-top: 0.6rem;
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.article__body h2,
+.article__body h3,
+.article__body h4 {
+  margin: 2rem 0 0.6rem;
+  font-family: var(--serif);
+  line-height: 1.25;
+}
+.article__body h2 {
+  font-size: 1.5rem;
+}
+.article__body h3 {
+  font-size: 1.25rem;
+}
+.article__body h4 {
+  font-size: 1.08rem;
+}
+.article__body p,
+.article__body ul,
+.article__body ol {
+  margin: 0 0 1.1rem;
+}
+.article__body li {
+  margin-bottom: 0.4rem;
+}
+.article__body a {
+  color: var(--accent-ink);
+}
+.article__body blockquote {
+  margin: 1.4rem 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.article__body code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font: 0.9em var(--mono);
+}
+.article__body pre {
+  overflow-x: auto;
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.article__body pre code {
+  padding: 0;
+  background: none;
+}
+/* Pictures: diagrams sit on a white panel, so they read well in dark mode too. */
+.article__body figure {
+  margin: 1.6rem 0;
+}
+.article__body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.article__body figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+}
+.article__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: var(--hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-card {
+    transition: none;
+  }
+  .article-card:hover {
+    transform: none;
+  }
+}
+
+/* ---- The admin page's Articles section (admin/ArticlesAdmin.tsx) ------------ */
+
+.admin-articles__list-head {
+  margin-top: 2.4rem;
+}
+.admin-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.4rem 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.admin-pictures__title {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.admin-pictures__bad {
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.admin-pictures__warn,
+.admin-pictures__note {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.admin-pictures .btn {
+  cursor: pointer;
+}
+.admin-markdown {
+  font-family: var(--mono) !important;
+  font-size: 0.85rem !important;
+  line-height: 1.5;
+}
+.admin-preview {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.admin-preview__label {
+  margin: 0 0 0.8rem;
+  font: 650 0.72rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.admin-preview .article__title {
+  font-size: 1.8rem;
+}

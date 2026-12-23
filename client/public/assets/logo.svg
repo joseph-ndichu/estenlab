@@ -1,0 +1,23 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="256"
+  height="256"
+  viewBox="0 0 256 256"
+>
+  <rect width="256" height="256" fill="#f5f4f0" />
+  <rect
+    x="26"
+    y="26"
+    width="204"
+    height="204"
+    fill="none"
+    stroke="#8e2b21"
+    stroke-width="12"
+  />
+  <path
+    d="M67 83h122M67 128h122M67 173h54"
+    fill="none"
+    stroke="#8e2b21"
+    stroke-width="15"
+  />
+</svg>

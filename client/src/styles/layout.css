@@ -1,0 +1,473 @@
+/* ---------------------------------------------------------------------------
+   layout.css - the November 2026 layout pass, loaded after every other file.
+
+   1. No dividing lines: sections are separated by space, not by lines
+      running across the page (the header's own edge is the only one kept).
+   2. Paragraphs use the full width well: the Home intro sits beside a
+      photo, and the About text is laid out in columns instead of one
+      narrow strip with empty space beside it.
+   3. Photos on the "Where to start" and category cards.
+   4. The News desks are card grids (the cards themselves are in news.css).
+   --------------------------------------------------------------------------- */
+
+/* ---- 1. No dividing lines -------------------------------------------------- */
+
+.home-lead,
+.section,
+.page-intro,
+.library__bar,
+.doc-head {
+  border-bottom: 0;
+}
+.doc-aside__block,
+.related li {
+  border-top: 0;
+}
+.practice-list li {
+  border-bottom: 0;
+}
+.cat-card__photo,
+.door__art,
+.home-news-card__media {
+  border-bottom: 0;
+}
+/* Space does the separating instead. */
+.section {
+  padding: 2rem 0;
+}
+.page-intro {
+  padding-bottom: 0.4rem;
+}
+.library__bar {
+  padding-bottom: 0.4rem;
+}
+
+/* ---- 2. Paragraphs: Home intro beside a photo ------------------------------ */
+
+.home-lead {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 2rem 3rem;
+  padding: 1.5rem 0 1rem;
+}
+.home-lead h1 {
+  max-width: 20ch;
+}
+.home-lead__lede {
+  max-width: 62ch;
+  font-size: 1.02rem; /* the same as every page's intro paragraph */
+}
+.home-lead__photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-2);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+.home-lead__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .home-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  /* No photo on phones: the text and buttons come first, straight away. */
+  .home-lead__photo {
+    display: none;
+  }
+}
+
+/* Home "About us": the two paragraphs side by side, across the page. */
+.home-about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  max-width: none;
+}
+/* Both paragraphs in the body font and size, like every other paragraph. */
+.home-about p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+@media (max-width: 760px) {
+  .home-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About EstenLab (Contact page): our work and the other areas side by side. */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.about-card {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.about-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin: 0 0 0.75rem;
+}
+.about-card p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.about-card .practice-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.about-card .practice-list li {
+  padding: 0.35rem 0 0.35rem 1rem;
+  max-width: none;
+}
+.about-card .practice-list li::before {
+  top: 0.85rem;
+}
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- 3. Photos on the cards ------------------------------------------------ */
+
+/* "Where to start": two equal cards across the full width. */
+.doors--art {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 640px) {
+  .doors--art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.door__art {
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.door__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+/* The drawing shown while the news loads fills the same space. */
+.door__art:not(.door__mosaic) {
+  aspect-ratio: 16 / 7;
+}
+.door__art .category-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The library card: four of the category photos in a row. */
+.door__mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+.door__mosaic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 7;
+  object-fit: cover;
+}
+.door--art:hover .door__photo,
+.door--art:hover .door__mosaic img {
+  transform: scale(1.03);
+}
+.door__photo,
+.door__mosaic img,
+.cat-card__photo img {
+  transition: transform 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .door__photo,
+  .door__mosaic img,
+  .cat-card__photo img {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Category cards: the category's own photo. */
+.cat-card__photo img {
+  aspect-ratio: 3 / 2;
+}
+.cat-card:hover .cat-card__photo img {
+  transform: scale(1.04);
+}
+
+/* ---- 4. News cards --------------------------------------------------------- */
+
+.news-grid {
+  margin-top: 1.25rem;
+}
+
+/* News desks: the desks not chosen sit invisibly under the chosen one, fully
+   built, so switching desks is instant. */
+.news-panels {
+  position: relative;
+  /* A taller hidden desk must not make the page longer. */
+  overflow: clip;
+  overflow-clip-margin: 1.5rem;
+}
+.news-panel--away {
+  position: absolute;
+  inset: 0 0 auto 0;
+  /* Not visibility: hidden - browsers skip drawing (and preparing the
+     pictures of) hidden content. Nearly transparent and underneath, the
+     desk is fully drawn, so showing it is instant. `inert` in the markup
+     keeps it out of reach of clicks, keys and screen readers. */
+  opacity: 0.001;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The search button sits at the end of the desk tabs. */
+.library__bar .search-toggle,
+.library__bar .category-search {
+  margin-left: auto;
+}
+
+/* ---- 5. The footer: compact, no empty acres -------------------------------- */
+
+.colophon {
+  margin-top: 3rem;
+}
+.colophon__inner {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.7fr) minmax(0, 1.4fr);
+  gap: 1.75rem 3rem;
+  padding: 2.25rem clamp(1rem, 4vw, 2rem) 1.5rem;
+  align-items: start;
+}
+.colophon__line {
+  margin: 0.85rem 0 0;
+  max-width: 34ch;
+  color: var(--footer-muted);
+  line-height: 1.55;
+}
+.colophon h2 {
+  margin-bottom: 0.7rem;
+}
+.colophon li {
+  margin-bottom: 0.35rem;
+}
+/* Research areas: two short columns instead of one long one. */
+.colophon__areas ul {
+  columns: 2;
+  column-gap: 1.75rem;
+}
+.colophon__areas li {
+  break-inside: avoid;
+}
+/* The contact buttons, smaller and on the dark background. */
+.colophon__contact.contact-buttons {
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+.colophon__contact .contact-button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--footer-ink);
+}
+.colophon__contact .contact-button svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.colophon__contact .contact-button:hover {
+  border-color: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+/* The bottom bar: copyright on the left, back to top on the right. */
+.colophon__bar {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: 0.9rem clamp(1rem, 4vw, 2rem) 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  color: var(--footer-faint);
+  font-size: 0.78rem;
+}
+.colophon__bar p {
+  margin: 0;
+}
+.colophon__top {
+  appearance: none;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--footer-ink);
+  font: 600 0.76rem var(--sans);
+  cursor: pointer;
+}
+.colophon__top:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+.colophon__top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .colophon__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+  }
+  .colophon__about {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  /* Phones: one column of sections; the links flow side by side. */
+  .colophon__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .colophon__explore ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+  }
+  .colophon__areas ul {
+    column-gap: 1rem;
+  }
+}
+
+/* ---- 6. The menu, with Games and the Security Lab --------------------------
+   Labels stay on one line; on narrower desktop windows the entries sit a
+   little closer together. Below 1000px the phone menu takes over. */
+.site-nav__list a {
+  white-space: nowrap;
+}
+@media (min-width: 1001px) and (max-width: 1150px) {
+  .masthead__inner {
+    gap: 0.9rem;
+  }
+  .site-nav__list {
+    gap: 0;
+  }
+  .site-nav__list a {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* ---- 7. The phone menu: a compact card, not a whole page -------------------
+   A small rounded card drops down under the Menu button: the links two per
+   row as short pills, the light/dark switch in a footer row. The page stays
+   visible behind a light dim; tapping it closes the menu (SiteHeader.tsx). */
+@media (max-width: 1000px) {
+  .site-nav {
+    left: auto;
+    right: clamp(0.75rem, 4vw, 2rem);
+    top: calc(100% + 0.5rem);
+    /* As wide as the words need, no wider. */
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / 0.08),
+      0 18px 40px rgb(0 0 0 / 0.22);
+    overflow: hidden;
+    transform-origin: top right;
+  }
+  .site-nav.is-open {
+    animation: menu-drop 0.16s ease-out;
+  }
+  .site-nav__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0.35rem;
+    padding: 0.6rem;
+  }
+  .site-nav__list a,
+  .site-nav__list a.is-current,
+  .site-nav__list a[aria-current="page"] {
+    display: flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.75rem;
+    border: 0;
+    border-radius: 9px;
+    font-size: 0.9rem;
+  }
+  .site-nav__list a:hover {
+    background: var(--surface-2);
+  }
+  .site-nav__list a.is-current,
+  .site-nav__list a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 650;
+  }
+  /* The light/dark switch: a small footer row inside the card. */
+  .site-nav__theme {
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    background: var(--surface-2);
+  }
+  .site-nav__theme::before {
+    content: "Appearance";
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  /* The rest of the page, dimmed lightly behind the open card. */
+  .masthead.nav-open::after {
+    content: "";
+    position: fixed;
+    inset: 4rem 0 0;
+    z-index: -1;
+    background: rgb(10 14 20 / 0.28);
+    animation: menu-fade 0.16s ease-out;
+  }
+  /* Menu button: the two bars turn into an X while open. */
+  .nav-toggle__icon span {
+    transition: transform 0.16s ease;
+  }
+  .nav-open .nav-toggle__icon span:first-child {
+    transform: translateY(2.8px) rotate(45deg);
+  }
+  .nav-open .nav-toggle__icon span:last-child {
+    transform: translateY(-2.8px) rotate(-45deg);
+  }
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}

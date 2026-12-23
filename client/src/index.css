@@ -1,0 +1,40 @@
+/* ---------------------------------------------------------------------------
+   index.css - the stylesheet entry point.
+
+   The design is v1's, unchanged: its six stylesheets are imported below
+   exactly as they were (styles/*.css). They own the palette, the light/dark
+   themes, the cards, the reader and every layout detail.
+
+   Tailwind is loaded WITHOUT its "preflight" reset, so it cannot change any
+   v1 style. Its utility classes are available for new pieces of the site.
+   Unlayered v1 rules always win over Tailwind's layered utilities.
+   --------------------------------------------------------------------------- */
+
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./styles/main.css";
+@import "./styles/home.css";
+@import "./styles/news.css";
+@import "./styles/library.css";
+@import "./styles/document.css";
+@import "./styles/about.css";
+/* v2's changes to the design live here, after v1's files. */
+@import "./styles/v2.css";
+/* The November 2026 layout pass: no dividing lines, photos, news cards. */
+@import "./styles/layout.css";
+/* The Articles (/articles). */
+@import "./styles/articles.css";
+/* The Security Lab (/lab) and the Games (/games). */
+@import "./styles/lab.css";
+@import "./styles/games.css";
+/* The Christmas shower (festive/). */
+@import "./styles/festive.css";
+
+/* React mounts into <div id="root">. `display: contents` lets v1's
+   body { display: flex } layout see the header, main and footer directly,
+   so the footer still sits at the bottom of short pages. */
+#root {
+  display: contents;
+}

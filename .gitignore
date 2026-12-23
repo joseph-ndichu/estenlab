@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Generated at install/build time
+client/public/pdfjs/
+
+# Runtime data (downloaded news pictures)
+server/data/
+
+# Python environments/caches some editors create (not part of this project)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs, test output and OS/editor clutter
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# A working copy kept next to the project (holds its own server/.env).
+/TESSEN WEBAPP/
+.claude/

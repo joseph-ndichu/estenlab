@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The standalone Worker deployment (company.cyberlibrary.workers.dev). The
+  // Pages deployment is configured by the repository-root wrangler.jsonc;
+  // keep the database and bucket IDs identical in both files.
+  "name": "company",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    "directory": "../client/dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // The Worker answers every address except the hashed build files, which
+    // Cloudflare serves directly (they do not use up your daily Worker requests).
+    "run_worker_first": ["/*", "!/static/*", "!/assets/*", "!/pdfjs/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "estenlab",
+      "database_id": "fc25ce8f-17fe-45cb-ad21-b59ed3b418cf",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "estenlab-media"
+    }
+  ],
+
+  "vars": {
+    // Your public https address, e.g. "https://company.cyberlibrary.workers.dev"
+    "SITE_URL": "https://company.cyberlibrary.workers.dev",
+    // "off" until you want Google to list the site, then "on"
+    "PUBLIC_INDEXING": "off",
+    // Contact page buttons (leave empty to hide).
+    "CONTACT_EMAIL": "tesswambui00@gmail.com",
+    "CONTACT_WHATSAPP": "254712757219",
+    "CONTACT_GITHUB": "https://github.com/joseph-ndichu",
+    "CONTACT_FIVERR": "https://www.fiverr.com/tess0001"
+  },
+
+  "observability": { "enabled": true }
+}
