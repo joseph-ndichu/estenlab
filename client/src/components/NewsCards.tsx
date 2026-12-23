@@ -1,11 +1,10 @@
 // ---------------------------------------------------------------------------
 // components/NewsCards.tsx - the headline card (Home and the News desks).
 //
-// Every headline opens the publisher's own article in a new tab
-// (rel="noopener noreferrer"). Titles are plain text - React never renders
-// them as HTML. The picture is OUR verified copy. Only stories with one are
-// shown at all; if it fails to load, that card is left out (never a stock
-// photo or a placeholder).
+// Every headline opens the publisher's own article in this tab. Titles are
+// plain text - React never renders them as HTML. The picture is OUR verified
+// copy. Only stories with one are shown at all; if it fails to load, that
+// card is left out (never a stock photo or a placeholder).
 // ---------------------------------------------------------------------------
 
 import { useState } from "react";
@@ -72,13 +71,7 @@ export function NewsCard({
   if (!story.image || failed) return null;
   return (
     <li className="home-news-card">
-      <a
-        className="home-news-card__link"
-        href={story.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-labelledby={titleId}
-      >
+      <a className="home-news-card__link" href={story.url} aria-labelledby={titleId}>
         <span className="home-news-card__media" data-image-state="ready" aria-hidden="true">
           <Photo
             story={story}
